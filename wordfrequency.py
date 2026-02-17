@@ -38,7 +38,19 @@ def lines_to_words(lines):
     # Tips: se på "split()"-funksjonen https://docs.python.org/3/library/stdtypes.html#str.split
     # i tillegg kan "strip()": https://docs.python.org/3/library/stdtypes.html#str.strip
     # og "lower()": https://docs.python.org/3/library/stdtypes.html#str.lower være nyttig
-    return NotImplemented  # TODO: Du må erstatte denne linjen
+
+    wordlist = list()
+    for line in lines:
+        line_words = line.split()
+
+        for words in line_words:
+
+            word = words.strip('.:;,?!') # split line on whitespaces
+
+            if word != '':
+                wordlist.append(word.lower())
+
+    return wordlist  # TODO: Du må erstatte denne linjen
 
 
 def compute_frequency(words):
@@ -49,7 +61,16 @@ def compute_frequency(words):
 
     F. eks. Inn ["hun", "hen", "han", "hen"], Ut: {"hen": 2, "hun": 1, "han": 1}
     """
-    return NotImplemented  # TODO: Du må erstatte denne linjen
+    freq_tab = dict()
+    for word in words:
+
+        if word in freq_tab:
+            freq_tab[word] = freq_tab[word]+1
+
+        if word not in freq_tab:
+            freq_tab[word] = 1
+
+    return freq_tab  # TODO: Du må erstatte denne linjen
 
 
 FILL_WORDS = ['og', 'dei', 'i', 'eg', 'som', 'det', 'han', 'til', 'skal', 'på', 'for', 'då', 'ikkje', 'var', 'vera']
@@ -63,7 +84,11 @@ def remove_filler_words(frequency_table):
     Målet med denne funksjonen er at den skal få en frekvenstabll som input og så fjerne alle fyll-ord
     som finnes i FILL_WORDS.
     """
-    return NotImplemented  # TODO: Du må erstatte denne linjen
+
+    for word in FILL_WORDS:
+        frequency_table.pop(word,None)
+
+    return frequency_table  # TODO: Du må erstatte denne linjen
 
 
 def largest_pair(par_1, par_2):
@@ -75,8 +100,17 @@ def largest_pair(par_1, par_2):
     """
     # OBS: Tenk også på situasjonen når to tall er lik! Vurder hvordan du vil handtere denne situasjonen
     # kanskje du vil skrive noen flere test metoder ?!
-    return NotImplemented  # TODO: Du må erstatte denne linjen
 
+    if not par_1:
+        return par_2
+
+    if not par_2:
+        return par_1
+
+    if par_1[1] > par_2[1]:
+        return par_1
+    else:
+        return par_2
 
 def find_most_frequent(frequency_table):
     """
@@ -85,7 +119,13 @@ def find_most_frequent(frequency_table):
     """
     # Tips: se på "dict.items()" funksjonen (https://docs.python.org/3/library/stdtypes.html#dict.items)
     # og kanskje du kan gjenbruke den "largest_pair" metoden som du nettopp har laget
-    return NotImplemented  # TODO: Du må erstatte denne linjen
+
+    l_pair = None
+
+    for pair in frequency_table.items():
+        l_pair = largest_pair(l_pair,pair)
+
+    return l_pair[0]
 
 
 ############################################################
